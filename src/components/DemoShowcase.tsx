@@ -30,7 +30,7 @@ type Step =
     };
 
 // replace your TypewriterText with this
-const TYPE_SPEED_MS = 26;
+const TYPE_SPEED_MS = 28;
 
 const TypewriterText: React.FC<{
   text: string;
@@ -154,7 +154,7 @@ const DemoShowcase: React.FC = () => {
           setRunning(true);
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.001 }
     );
 
     io.observe(el);
