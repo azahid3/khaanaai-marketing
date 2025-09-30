@@ -4,21 +4,24 @@ const steps = [
   {
     icon: MessageSquare,
     title: "Ask KhaanaAI",
-    description: "Just tell us what ingredients you have or what you're craving.",
+    description:
+      "Just tell us what ingredients you have or what you're craving.",
     color: "bg-primary",
     iconColor: "text-primary-foreground",
   },
   {
     icon: Sparkles,
     title: "Get Recipe Instantly",
-    description: "AI generates a personalized desi recipe with step-by-step instructions.",
+    description:
+      "AI generates a personalized desi recipe with step-by-step instructions.",
     color: "bg-accent",
     iconColor: "text-accent-foreground",
   },
   {
     icon: ChefHat,
     title: "Cook & Share",
-    description: "Follow along and create restaurant-quality food at home. Tag us! 📸",
+    description:
+      "Follow along and create restaurant-quality food at home. Tag us! 📸",
     color: "bg-highlight",
     iconColor: "text-highlight-foreground",
   },
@@ -27,7 +30,7 @@ const steps = [
 const HowItWorks = () => {
   return (
     <section className="py-24 bg-card relative overflow-hidden">
-      {/* Decorative shapes */}
+      {/* Decorative shappes */}
       <div className="absolute top-20 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-20 left-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
 
@@ -51,7 +54,9 @@ const HowItWorks = () => {
 
               <div className="text-center space-y-4">
                 {/* Icon circle */}
-                <div className={`w-32 h-32 rounded-full ${step.color} mx-auto flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform`}>
+                <div
+                  className={`w-32 h-32 rounded-full ${step.color} mx-auto flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform`}
+                >
                   <step.icon className={`w-16 h-16 ${step.iconColor}`} />
                 </div>
 
@@ -65,9 +70,7 @@ const HowItWorks = () => {
                   <h3 className="text-2xl font-bold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="text-muted-foreground">
-                    {step.description}
-                  </p>
+                  <p className="text-muted-foreground">{step.description}</p>
                 </div>
               </div>
             </div>
