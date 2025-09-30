@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Desi-inspired color palette */
+    --background: 39 100% 95%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Saffron Orange - Primary */
+    --primary: 24 89% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Chili Red - Secondary */
+    --secondary: 5 63% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Turmeric Yellow - Accent */
+    --accent: 43 89% 58%;
+    --accent-foreground: 0 0% 10%;
+
+    /* Charcoal Black - Dark Base */
+    --dark: 0 0% 10%;
+    --dark-foreground: 39 100% 95%;
+
+    /* Mint Green - Highlight */
+    --highlight: 122 39% 49%;
+    --highlight-foreground: 0 0% 100%;
+
+    --muted: 39 50% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 39 30% 85%;
+    --input: 39 30% 85%;
+    --ring: 24 89% 54%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 10%) 0%, hsl(24 89% 54%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(24 89% 54%) 0%, hsl(43 89% 58%) 100%);
+    --gradient-demo: linear-gradient(180deg, hsl(0 0% 10%) 0%, hsl(5 63% 46%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 10px 40px hsl(24 89% 54% / 0.3);
+    --shadow-card: 0 4px 20px hsl(0 0% 10% / 0.1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 39 100% 95%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 39 100% 95%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 39 100% 95%;
+
+    --primary: 24 89% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 5 63% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 43 89% 58%;
+    --accent-foreground: 0 0% 10%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 39 50% 70%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 24 89% 54%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-demo {
+    background: var(--gradient-demo);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+
+  .floating-food {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
