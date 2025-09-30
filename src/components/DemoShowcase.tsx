@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import ingredientsImg from "@/assets/ingredients.jpg";
+
 import {
   MessageSquare,
   Sparkles,
@@ -76,8 +78,7 @@ const DemoShowcase: React.FC = () => {
       {
         id: "userPhoto",
         kind: "photo",
-        caption:
-          "Photo of pantry (meat • wheat/barley • lentils • ghee • ginger • garlic • cinnamon • cardamom • cloves)",
+        caption: "",
       },
       { id: "aiTyping1", kind: "typing" },
       {
@@ -343,12 +344,13 @@ const DemoShowcase: React.FC = () => {
                                 className="w-full h-28 object-cover rounded-xl border border-border"
                               />
                             ) : (
-                              <div className="w-full h-28 rounded-xl bg-gradient-to-br from-amber-100 to-emerald-100 border border-border flex items-center justify-center">
-                                <span className="text-xs text-muted-foreground">
-                                  Pantry snapshot (placeholder)
-                                </span>
-                              </div>
+                              <img
+                                src={ingredientsImg}
+                                alt="Pantry ingredients"
+                                className="w-full h-28 object-cover rounded-xl border border-border"
+                              />
                             )}
+
                             <p className="text-xs mt-2 text-foreground">
                               {m.caption}
                             </p>
