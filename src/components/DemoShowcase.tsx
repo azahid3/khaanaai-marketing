@@ -471,8 +471,13 @@ const DemoShowcase: React.FC = () => {
                 ))}
               </div>
 
-              <Button variant="hero" size="lg" className="w-full sm:w-auto">
-                Sign up for early access!
+              <Button
+                asChild
+                variant="hero"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                <a href="#signup">Sign up for early access!</a>
               </Button>
             </div>
           </div>

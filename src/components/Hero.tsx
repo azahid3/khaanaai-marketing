@@ -37,10 +37,13 @@ const Hero = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="hero" size="lg" className="group">
-                Join the Waitlist
-                <ChefHat className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+              <Button asChild variant="hero" size="lg" className="group">
+                <a href="#signup">
+                  Join the Waitlist
+                  <ChefHat className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                </a>
               </Button>
+
               <Button
                 asChild
                 variant="outline"
