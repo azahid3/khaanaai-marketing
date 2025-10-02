@@ -1,14 +1,24 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ChefHat, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 const SignupCTA = () => {
   const [email, setEmail] = useState("");
+  const [touched, setTouched] = useState(false);
+
+  // super-minimal validator: has "@" and a "." after "@"
+  const isValidEmail = useMemo(() => {
+    const at = email.indexOf("@");
+    if (at <= 0) return false;
+    const dot = email.indexOf(".", at + 2);
+    return dot > at + 1;
+  }, [email]);
+
   const { toast } = useToast();
 
-  // Show your toast after a successful Netlify redirect like /?submitted=1
+  // Show toast after Netlify native submit returns with ?submitted=1
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get("submitted") === "1") {
@@ -52,14 +62,13 @@ const SignupCTA = () => {
             </p>
           </div>
 
-          {/* IMPORTANT: native submission, no preventDefault */}
+          {/* Native Netlify form submission (no preventDefault) */}
           <form
             name="waitlist"
             method="POST"
             data-netlify="true"
             netlify-honeypot="bot-field"
-            // Redirect back to this page with a query flag (so we can toast)
-            action="/?submitted=1"
+            action="/?submitted=1" // redirect back so we can show toast
             className="max-w-md mx-auto animate-fade-in-delay"
           >
             {/* Netlify requirements */}
@@ -73,7 +82,7 @@ const SignupCTA = () => {
             {/* Primary Discord button */}
             <div className="flex justify-center mb-3">
               <a
-                href="https://discord.gg/YOUR_INVITE_CODE"
+                href="https://discord.gg/YOUR_INVITE_CODE" // TODO: replace
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full"
@@ -107,19 +116,38 @@ const SignupCTA = () => {
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input
                     type="email"
-                    name="email" // <-- Netlify saves this field
+                    name="email"
                     placeholder="your.email@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => setTouched(true)}
                     required
-                    className="pl-12 h-14 bg-card border-2 border-primary-foreground/20 focus:border-accent text-card-foreground placeholder:text-muted-foreground"
+                    aria-invalid={touched && !isValidEmail ? "true" : "false"}
+                    // keep it minimal: built-in pattern helps native validation too
+                    pattern=".+@.+\..+"
+                    className={[
+                      "pl-12 h-14 bg-card border-2 text-card-foreground placeholder:text-muted-foreground",
+                      touched && !isValidEmail
+                        ? "border-red-500 focus:border-red-500"
+                        : "border-primary-foreground/20 focus:border-accent",
+                    ].join(" ")}
                   />
+                  {touched && !isValidEmail && (
+                    <p className="mt-1 text-xs text-red-500 text-left pl-1">
+                      Please enter a valid email address.
+                    </p>
+                  )}
                 </div>
+
                 <Button
-                  type="submit" // <-- native submit
+                  type="submit"
                   variant="secondary"
                   size="lg"
-                  className="h-14 px-8 font-semibold"
+                  disabled={!isValidEmail}
+                  className={[
+                    "h-14 px-8 font-semibold transition-opacity",
+                    !isValidEmail ? "opacity-50 cursor-not-allowed" : "",
+                  ].join(" ")}
                 >
                   Get Early Access
                 </Button>
