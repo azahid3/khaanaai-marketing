@@ -82,7 +82,7 @@ const SignupCTA = () => {
             {/* Primary Discord button */}
             <div className="flex justify-center mb-3">
               <a
-                href="https://discord.gg/YOUR_INVITE_CODE" // TODO: replace
+                href="https://discord.gg/rt6QuDQ72H" // TODO: replace
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full"
