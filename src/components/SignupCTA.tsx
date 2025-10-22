@@ -162,7 +162,7 @@ const SignupCTA = () => {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#4CAF50]" />
-              <span className="text-sm">Beta launch date 10/12/2025</span>
+              <span className="text-sm">Beta launch date 10/24/2025</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#4CAF50]" />

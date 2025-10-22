@@ -73,7 +73,7 @@ const AnimatedStat = ({
       return;
     }
 
-    const duration = 3500;
+    const duration = 2100;
     const frames = 80;
     const increment = value / frames;
     let current = 0;

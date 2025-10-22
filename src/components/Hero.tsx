@@ -30,16 +30,15 @@ const Hero = () => {
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-dark-foreground/90 max-w-lg">
-                Stop ordering out. Start cooking authentic desi meals with
-                AI-powered recipes tailored to what's in your kitchen. Save
-                money, eat better. 🌶️
+                Start cooking authentic desi meals with AI-powered recipes
+                tailored to what's in your kitchen. Save money, eat better. 🌶️
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild variant="hero" size="lg" className="group">
                 <a href="#signup">
-                  Join the Waitlist
+                Sign Up for Early Access
                   <ChefHat className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
                 </a>
               </Button>
