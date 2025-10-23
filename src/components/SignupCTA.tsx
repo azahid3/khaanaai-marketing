@@ -53,7 +53,7 @@ const SignupCTA = () => {
             </div>
 
             <h2 className="text-4xl sm:text-5xl font-bold text-primary-foreground">
-              Join the KhaanaAI Waitlist
+              Talk to Us
             </h2>
 
             <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto">
