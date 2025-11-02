@@ -18,7 +18,7 @@ const Hero = () => {
             <div className="inline-flex items-center gap-2 bg-primary/20 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/30">
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-primary-foreground">
-                AI-Powered Desi Cooking
+                AI-Powered Home Cooking
               </span>
             </div>
 
@@ -30,7 +30,7 @@ const Hero = () => {
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-dark-foreground/90 max-w-lg">
-                Start cooking authentic desi meals with AI-powered recipes
+                Start cooking delicious home-style meals with AI-powered recipes
                 tailored to what's in your kitchen. Save money, eat better. 🌶️
               </p>
             </div>
@@ -67,7 +67,7 @@ const Hero = () => {
             <div className="flex items-center gap-8 pt-4">
               <div className="text-center">
                 <p className="text-3xl font-bold text-primary">500+</p>
-                <p className="text-sm text-dark-foreground/70">Desi Recipes</p>
+                <p className="text-sm text-dark-foreground/70">Home-Style Recipes</p>
               </div>
               <div className="w-px h-12 bg-primary-foreground/20"></div>
               <div className="text-center">

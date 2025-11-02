@@ -266,7 +266,7 @@ const DemoShowcase: React.FC = () => {
                       KhaanaAI Assistant
                     </h3>
                     <p className="text-white/80 text-sm">
-                      Your personal desi cooking guide
+                      Your personal cooking guide
                     </p>
                   </div>
                 </div>
@@ -457,7 +457,7 @@ const DemoShowcase: React.FC = () => {
               <div className="space-y-4">
                 {[
                   "💬 Natural conversation — talk like you text and ask follow up questions",
-                  "🌶️ Authentic desi recipes — no compromises",
+                  "🌶️ Authentic recipes — no compromises",
                   "📷 Snap your pantry — get recipe ideas",
                   "🧑‍🍳 Ask away — your own personal cooking coach!",
                 ].map((feature, index) => (

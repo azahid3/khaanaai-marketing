@@ -16,7 +16,7 @@ const Footer = () => {
               <span className="text-xl font-bold text-primary">KhaanaAI</span>
             </div>
             <p className="text-sm text-dark-foreground/70">
-              Your AI-powered desi cooking assistant. Making authentic home cooking accessible for Gen Z.
+              Your AI-powered cooking assistant. Making authentic home cooking accessible for Gen Z.
             </p>
           </div>
 

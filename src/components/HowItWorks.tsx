@@ -18,7 +18,7 @@ const steps = [
   {
     icon: Sparkles,
     title: "Get Recipe Instantly",
-    description: "AI generates a personalized desi recipe with step-by-step instructions.",
+    description: "AI generates a personalized recipe with step-by-step instructions.",
     color: "bg-accent",
     iconColor: "text-accent-foreground",
   },
@@ -259,7 +259,7 @@ const HowItWorks = () => {
               <div className="space-y-4">
                 {[
                   { emoji: "💬", text: "Natural conversation — talk like you text and ask follow up questions" },
-                  { emoji: "🌶️", text: "Authentic desi recipes — no compromises" },
+                  { emoji: "🌶️", text: "Authentic recipes — no compromises" },
                   { emoji: "📸", text: "Snap your pantry — get recipe ideas" },
                   { emoji: "👨‍🍳", text: "Ask away — your own personal cooking coach!" },
                 ].map((feature, index) => (
