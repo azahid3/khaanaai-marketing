@@ -35,33 +35,29 @@ const Hero = () => {
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex justify-center">
-                <Button
-                  asChild
-                  size="lg"
-                  className="mx-auto h-16 w-full max-w-sm px-12 text-xl font-semibold sm:text-2xl shadow-glow"
+            <div className="flex flex-col items-center gap-4 sm:gap-6">
+              <Button
+                asChild
+                size="lg"
+                className="h-16 w-full max-w-sm px-12 text-xl font-semibold sm:text-2xl shadow-glow"
+              >
+                <a
+                  href="https://khaanaai.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <a
-                    href="https://khaanaai.onrender.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Try It Now
-                  </a>
-                </Button>
-              </div>
+                  Try It Now
+                </a>
+              </Button>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <a href="#demo-showcase">See How It Works</a>
-                </Button>
-              </div>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full max-w-sm bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                <a href="#demo-showcase">See How It Works</a>
+              </Button>
             </div>
 
             <div className="flex items-center gap-8 pt-4">
