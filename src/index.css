@@ -8,110 +8,116 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Spice-inspired color palette */
-    --background: 39 100% 95%;
-    --foreground: 0 0% 10%;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 222.2 84% 4.9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 222.2 84% 4.9%;
 
-    /* Saffron Orange - Primary */
-    --primary: 24 89% 54%;
+    /* KhaanaAI Brand Colors */
+    --primary: 16 100% 60%; /* Bright Orange #FF6B35 */
     --primary-foreground: 0 0% 100%;
+    
+    --primary-light: 32 100% 63%; /* Light Orange #FFA500 */
+    --primary-dark: 14 85% 50%; /* Deep Orange */
 
-    /* Chili Red - Secondary */
-    --secondary: 5 63% 46%;
+    --secondary: 142 71% 45%; /* Green #10B981 */
     --secondary-foreground: 0 0% 100%;
 
-    /* Turmeric Yellow - Accent */
-    --accent: 43 89% 58%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 38 92% 50%; /* Yellow #F59E0B */
+    --accent-foreground: 0 0% 100%;
 
-    /* Charcoal Black - Dark Base */
-    --dark: 0 0% 10%;
-    --dark-foreground: 39 100% 95%;
+    --brown-dark: 25 50% 17%; /* Dark Brown #3D2817 */
+    --brown-medium: 25 50% 31%; /* Medium Brown #8B4513 */
 
-    /* Mint Green - Highlight */
-    --highlight: 122 39% 49%;
-    --highlight-foreground: 0 0% 100%;
-
-    --muted: 39 50% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 39 30% 85%;
-    --input: 39 30% 85%;
-    --ring: 24 89% 54%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 16 100% 60%;
 
-    --radius: 1rem;
+    --radius: 0.75rem;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 10%) 0%, hsl(24 89% 54%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(24 89% 54%) 0%, hsl(43 89% 58%) 100%);
-    --gradient-demo: linear-gradient(180deg, hsl(0 0% 10%) 0%, hsl(5 63% 46%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brown-dark)) 0%, hsl(var(--brown-medium)) 40%, hsl(var(--primary)) 100%);
+    --gradient-orange: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
     
     /* Shadows */
-    --shadow-glow: 0 10px 40px hsl(24 89% 54% / 0.3);
-    --shadow-card: 0 4px 20px hsl(0 0% 10% / 0.1);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.3);
 
-    --sidebar-background: 0 0% 98%;
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .glass-orange {
+    background: rgba(255, 107, 53, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 107, 53, 0.3);
   }
 
-  .dark {
-    --background: 0 0% 10%;
-    --foreground: 39 100% 95%;
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
 
-    --card: 0 0% 15%;
-    --card-foreground: 39 100% 95%;
+  .gradient-orange {
+    background: var(--gradient-orange);
+  }
 
-    --popover: 0 0% 15%;
-    --popover-foreground: 39 100% 95%;
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
 
-    --primary: 24 89% 54%;
-    --primary-foreground: 0 0% 100%;
+  .text-gradient {
+    background: var(--gradient-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-    --secondary: 5 63% 46%;
-    --secondary-foreground: 0 0% 100%;
+  .text-gradient-khaana {
+    background: linear-gradient(135deg, hsl(14 85% 50%) 0%, hsl(32 100% 63%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-    --accent: 43 89% 58%;
-    --accent-foreground: 0 0% 10%;
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 39 50% 70%;
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 24 89% 54%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  .hover-scale-102:hover {
+    transform: scale(1.02);
   }
 }
 
@@ -123,35 +129,35 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer utilities {
-  .gradient-hero {
-    background: var(--gradient-hero);
-  }
-  
-  .gradient-accent {
-    background: var(--gradient-accent);
-  }
-  
-  .gradient-demo {
-    background: var(--gradient-demo);
-  }
-  
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-  
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-  
   .hover-lift {
     @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow;
   }
 
-  .floating-food {
+  .animate-float {
     animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out;
   }
 
   @keyframes float {
@@ -161,5 +167,271 @@ All colors MUST be HSL.
     50% {
       transform: translateY(-10px);
     }
+  }
+
+  @keyframes swing-forward {
+    0%, 100% {
+      transform: perspective(1000px) translateZ(0px) scale(1);
+    }
+    50% {
+      transform: perspective(1000px) translateZ(15px) scale(1.02);
+    }
+  }
+
+  .animate-swing-forward {
+    animation: swing-forward 4s ease-in-out infinite;
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    0% {
+      transform: translateX(100px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Hide scrollbar for smooth scrolling testimonials */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glass orange button - starts transparent glass, turns orange on hover */
+  .glass-orange-button {
+    background: rgba(255, 107, 53, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 107, 53, 0.5);
+    color: hsl(var(--primary));
+    font-weight: 600;
+    transition: all 300ms ease;
+  }
+
+  .glass-orange-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, hsl(16 100% 60%) 0%, hsl(32 100% 63%) 100%);
+    border-color: hsl(16 100% 60%);
+    color: white;
+    box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3);
+    transform: scale(1.02);
+  }
+
+  .glass-orange-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(255, 107, 53, 0.05);
+  }
+
+  /* Warm Tonal Gradient Transition - Smooth dark to light transition */
+  .gradient-transition-orange-white {
+    background: linear-gradient(to bottom, 
+      transparent 0%,
+      transparent 15%,
+      rgba(139, 63, 26, 0.1) 20%,    /* Very subtle deep amber */
+      rgba(157, 79, 42, 0.15) 25%,   /* Slightly lighter */
+      rgba(176, 101, 58, 0.2) 30%,   /* Medium dark brown */
+      rgba(196, 122, 61, 0.25) 35%,  /* Rich caramel brown */
+      rgba(209, 143, 82, 0.3) 40%,   /* Medium caramel */
+      rgba(218, 161, 101, 0.35) 45%, /* Light caramel */
+      rgba(232, 185, 122, 0.4) 50%,  /* Muted golden brown */
+      rgba(239, 200, 143, 0.45) 55%, /* Light golden */
+      rgba(244, 217, 164, 0.5) 60%,  /* Warm beige */
+      rgba(249, 228, 185, 0.6) 65%,  /* Light beige */
+      rgba(251, 240, 212, 0.7) 70%,  /* Very light beige */
+      rgba(253, 244, 227, 0.8) 75%,  /* Soft cream */
+      rgba(254, 248, 235, 0.9) 80%,  /* Almost white cream */
+      rgba(255, 255, 255, 0.95) 85%, /* Near white */
+      #FFFFFF 100%                    /* Pure white at bottom */
+    );
+  }
+
+  /* Smooth organic pattern overlay for natural transition */
+  .gradient-transition-orange-white::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse 120% 80% at 50% 10%, rgba(139, 63, 26, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 120% 70% at 50% 25%, rgba(196, 122, 61, 0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 120% 60% at 50% 40%, rgba(232, 185, 122, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 120% 50% at 50% 55%, rgba(244, 217, 164, 0.04) 0%, transparent 65%),
+      radial-gradient(ellipse 120% 40% at 50% 70%, rgba(253, 244, 227, 0.03) 0%, transparent 70%);
+    background-size: 100% 20%;
+    background-repeat: repeat-x;
+    opacity: 0.5;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    filter: blur(1px);
+  }
+
+  /* Image Effects for Features */
+  .image-pop-effect {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0);
+    filter: brightness(1) saturate(1);
+  }
+
+  .image-pop-effect:hover {
+    transform: translateY(-8px) scale(1.02);
+    filter: brightness(1.05) saturate(1.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 0 40px rgba(255, 107, 53, 0.15);
+  }
+
+  .image-glow-effect {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .image-glow-effect::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(16 100% 60% / 0.3), hsl(38 92% 50% / 0.2));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+    filter: blur(12px);
+  }
+
+  .image-glow-effect:hover::before {
+    opacity: 1;
+  }
+
+  .image-container-3d {
+    perspective: 1000px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .image-container-3d:hover {
+    animation-play-state: paused;
+  }
+  
+  .image-container-3d.animate-swing-forward:hover {
+    animation: none;
+    transform: perspective(1000px) translateZ(20px) scale(1.05) rotateY(-2deg) rotateX(2deg);
+  }
+
+  .image-border-glow {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, hsl(16 100% 60%), hsl(38 92% 50%)) border-box;
+    transition: all 0.4s ease;
+  }
+
+  .image-border-glow:hover {
+    border-width: 3px;
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.4), 0 10px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Enhanced Button Styles */
+  .button-enticing {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(16 100% 60%) 0%, hsl(32 100% 63%) 100%);
+    border: none;
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4), 0 0 40px rgba(255, 107, 53, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .button-enticing::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .button-enticing:hover::before {
+    left: 100%;
+  }
+
+  .button-enticing:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.6), 0 0 60px rgba(255, 107, 53, 0.3);
+    background: linear-gradient(135deg, hsl(16 100% 65%) 0%, hsl(32 100% 68%) 100%);
+  }
+
+  .button-enticing:active {
+    transform: translateY(0) scale(1.02);
+  }
+
+  .button-flavorful {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .button-flavorful::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .button-flavorful:hover::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  .button-flavorful:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2), 0 0 40px rgba(255, 107, 53, 0.15);
+  }
+
+  .button-flavorful:active {
+    transform: translateY(0) scale(1.02);
   }
 }

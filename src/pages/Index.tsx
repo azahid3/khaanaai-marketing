@@ -1,19 +1,51 @@
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
+import { useState, useEffect } from "react";
+import HeroSection from "@/components/HeroSection";
 import HowItWorks from "@/components/HowItWorks";
+import ValueProposition from "@/components/ValueProposition";
+import Features from "@/components/Features";
 import Testimonials from "@/components/Testimonials";
-import SignupCTA from "@/components/SignupCTA";
 import Footer from "@/components/Footer";
+import EmailSignupModal from "@/components/EmailSignupModal";
 
 const Index = () => {
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [hasAutoShown, setHasAutoShown] = useState(false);
+
+  useEffect(() => {
+    // Smooth scroll behavior
+    document.documentElement.style.scrollBehavior = "smooth";
+  }, []);
+
+  useEffect(() => {
+    // Auto-popup modal after 20 seconds (only once)
+    if (!hasAutoShown && !showEmailModal) {
+      const timer = setTimeout(() => {
+        setShowEmailModal(true);
+        setHasAutoShown(true);
+      }, 20000); // 20 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [hasAutoShown, showEmailModal]);
+
+  const handleEarlyAccessClick = () => {
+    setShowEmailModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowEmailModal(false);
+    setHasAutoShown(true); // Prevent auto-showing again after user closes it
+  };
+
   return (
-    <div className="min-h-screen">
-      <Hero />
-      <Features />
+    <div className="min-h-screen bg-white">
+      <HeroSection onEarlyAccessClick={handleEarlyAccessClick} />
+      <ValueProposition onEarlyAccessClick={handleEarlyAccessClick} />
       <HowItWorks />
-      {/* <Testimonials /> */}
-      <SignupCTA />
+      <Features onEarlyAccessClick={handleEarlyAccessClick} />
+      <Testimonials />
       <Footer />
+      <EmailSignupModal isOpen={showEmailModal} onClose={handleCloseModal} />
     </div>
   );
 };
