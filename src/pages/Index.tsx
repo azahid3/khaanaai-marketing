@@ -4,6 +4,7 @@ import HowItWorks from "@/components/HowItWorks";
 import ValueProposition from "@/components/ValueProposition";
 import Features from "@/components/Features";
 import Testimonials from "@/components/Testimonials";
+import Pricing from "@/components/Pricing";
 import Footer from "@/components/Footer";
 import EmailSignupModal from "@/components/EmailSignupModal";
 
@@ -17,16 +18,16 @@ const Index = () => {
   }, []);
 
   useEffect(() => {
-    // Auto-popup modal after 20 seconds (only once)
-    if (!hasAutoShown && !showEmailModal) {
+    // Auto-popup modal after 8 seconds (only once) - reduced for better conversion
+    if (!hasAutoShown) {
       const timer = setTimeout(() => {
         setShowEmailModal(true);
         setHasAutoShown(true);
-      }, 20000); // 20 seconds
+      }, 8000); // 8 seconds
 
       return () => clearTimeout(timer);
     }
-  }, [hasAutoShown, showEmailModal]);
+  }, [hasAutoShown]);
 
   const handleEarlyAccessClick = () => {
     setShowEmailModal(true);
@@ -44,6 +45,7 @@ const Index = () => {
       <HowItWorks />
       <Features onEarlyAccessClick={handleEarlyAccessClick} />
       <Testimonials />
+      <Pricing onEarlyAccessClick={handleEarlyAccessClick} />
       <Footer />
       <EmailSignupModal isOpen={showEmailModal} onClose={handleCloseModal} />
     </div>

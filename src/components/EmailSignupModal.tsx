@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Mail, Loader2, CheckCircle } from "lucide-react";
+import { X, Mail, Loader2, CheckCircle, Rocket, ChefHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,6 +37,25 @@ const EmailSignupModal = ({ isOpen, onClose }: EmailSignupModalProps) => {
     formData.append("bot-field", ""); // Honeypot field
 
     try {
+      // Check if we're in development (localhost)
+      const isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      
+      if (isDevelopment) {
+        // In development, simulate success (Netlify Forms only work when deployed)
+        console.log("Development mode: Simulating form submission");
+        console.log("Form data:", { name, email });
+        setLoading(false);
+        setSuccess(true);
+        setTimeout(() => {
+          onClose();
+          setSuccess(false);
+          setEmail("");
+          setName("");
+        }, 2000);
+        return;
+      }
+
+      // Production: Submit to Netlify Forms
       const response = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -53,10 +72,13 @@ const EmailSignupModal = ({ isOpen, onClose }: EmailSignupModalProps) => {
           setName("");
         }, 2000);
       } else {
-        throw new Error("Submission failed");
+        const errorText = await response.text();
+        console.error("Form submission error:", errorText);
+        throw new Error(`Submission failed: ${response.status}`);
       }
     } catch (err) {
       setLoading(false);
+      console.error("Form submission error:", err);
       setError("Something went wrong. Please try again.");
     }
   };
@@ -76,15 +98,33 @@ const EmailSignupModal = ({ isOpen, onClose }: EmailSignupModalProps) => {
           <>
             {/* Header */}
             <div className="text-center mb-6">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-orange flex items-center justify-center">
-                <Mail className="w-8 h-8 text-white" />
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-orange flex items-center justify-center shadow-lg">
+                <ChefHat className="w-8 h-8 text-primary drop-shadow-lg" />
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 mb-3">
+                <Rocket className="w-4 h-4 text-secondary" />
+                <span className="text-xs font-semibold text-secondary">Join 500+ Early Adopters</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-                Get Early Access
+                Get Early Access to Full Features
               </h2>
-              <p className="text-muted-foreground">
-                Be the first to experience all of KhaanaAI's features when we launch.
+              <p className="text-muted-foreground mb-4">
+                Unlock meal planning, smart grocery lists, and nutrition tracking. <strong className="text-foreground">100% free during beta!</strong>
               </p>
+              <div className="flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle className="w-4 h-4 text-secondary" />
+                  <span>No credit card</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle className="w-4 h-4 text-secondary" />
+                  <span>Instant access</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle className="w-4 h-4 text-secondary" />
+                  <span>Cancel anytime</span>
+                </div>
+              </div>
             </div>
 
             {/* Form */}
@@ -136,7 +176,7 @@ const EmailSignupModal = ({ isOpen, onClose }: EmailSignupModalProps) => {
 
               <button
                 type="submit"
-                className="w-full glass-orange-button font-semibold py-6 rounded-lg transition-smooth"
+                className="w-full glass-orange-button font-bold text-lg py-6 rounded-lg transition-smooth hover:scale-105 shadow-lg"
                 disabled={loading}
               >
                 {loading ? (
@@ -145,7 +185,10 @@ const EmailSignupModal = ({ isOpen, onClose }: EmailSignupModalProps) => {
                     Submitting...
                   </>
                 ) : (
-                  "Join the Waitlist"
+                  <>
+                    <Rocket className="w-5 h-5 mr-2 inline-block" />
+                    Get Early Access Now
+                  </>
                 )}
               </button>
             </form>
